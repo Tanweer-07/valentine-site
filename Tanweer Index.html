@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will You Be My Valentine? 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6eb;
+      transition: background 0.5s ease;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 40px;
+      padding: 0 20px;
+    }
+
+    img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-top: 20px;
+      transition: all 0.5s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: gray;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="question">Will You Be My Mutki? 💖</h1>
+
+<img id="moodImage"
+src="https://i.pinimg.com/736x/ff/45/20/ff452073418ce2ec80c76ff59b3de7f1.jpg"
+alt="mood image">
+
+<div class="buttons" id="buttonContainer">
+  <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+  <button id="no" onclick="noClicked()">No 😢</button>
+</div>
+
+<script>
+
+let noCount = 0;
+
+const messages = [
+  "Really? No? I have seen you nangu. 🥺",
+  "That's what you think of my love? huh💔",
+  "Are you absolutely sure? 😭",
+  "My heart is cracking... I will tell your mother💔",
+  "This is getting painful... 😞",
+  "You enjoy hurting me like this? 🥲",
+  "Last chance… think carefully and choose wisely 😢"
+];
+
+const backgrounds = [
+  "#ffd6e0",
+  "#ffb3c6",
+  "#ff8fab",
+  "#ff5d8f",
+  "#c9184a",
+  "#a4133c",
+  "#590d22"
+];
+
+const images = [
+  "https://i.pinimg.com/736x/06/66/fe/0666fec401a8d2c2945b476cb78d629e.jpg",
+  "https://i.pinimg.com/736x/9f/56/d6/9f56d6c9f7af30958c8adb2fc751fe5d.jpg",
+  "https://i.pinimg.com/736x/c7/ed/90/c7ed907560cc351b919d7299dcc7e2c6.jpg",
+  "https://i.pinimg.com/736x/42/e4/f7/42e4f778f61466102706b1775d605a86.jpg",
+  "https://i.pinimg.com/736x/58/79/1e/58791e16c64e0d428bdb6727d3be608c.jpg",
+  "https://i.pinimg.com/736x/12/46/d0/1246d0e59090334d93271f031c54b496.jpg",
+  "https://i.pinimg.com/1200x/53/7e/67/537e676c43bbe78ae12fa52f8d1be741.jpg"
+];
+
+const finalImage = "https://i.pinimg.com/1200x/62/80/7c/62807c22735e25893aa9383cc9c12200.jpg";
+
+// NEW: YES image
+const yesImage = "https://i.pinimg.com/736x/db/b2/28/dbb228767ef60b2faaa79d8885a38b72.jpg";
+
+function noClicked() {
+
+  if (noCount < messages.length) {
+
+    document.getElementById("question").innerText = messages[noCount];
+    document.body.style.background = backgrounds[noCount];
+    document.getElementById("moodImage").src = images[noCount];
+
+    let yesBtn = document.getElementById("yes");
+    let currentSize = window.getComputedStyle(yesBtn).fontSize;
+    yesBtn.style.fontSize = (parseInt(currentSize) + 6) + "px";
+
+    noCount++;
+
+  } else {
+
+    document.getElementById("question").innerText =
+      "Not a wise answer i see fine by me… I’ll stop asking 😔 But I still adore you ❤️";
+
+    document.body.style.background = "#2b2b2b";
+    document.getElementById("moodImage").src = finalImage;
+
+  }
+}
+
+function yesClicked() {
+
+  document.getElementById("question").innerText =
+    "YAYYYYY 💍💖 I LOVE YOUUUU!!! Meri MUTKIIIIIIIIII!!!!!!! MUAHHHHHH <3<3<3";
+
+  document.body.style.background = "#ff4d6d";
+
+  document.getElementById("moodImage").src = yesImage;
+
+  // Hide buttons
+  document.getElementById("buttonContainer").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
